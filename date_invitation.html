@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our First Official Date 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffc1cc;
+            --soft-pink: #ffe4e8;
+            --cream: #fffaf0;
+            --beige: #f5f5dc;
+            --text-color: #5d4037;
+            --accent-color: #d81b60;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, .romantic-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Floating Hearts Background */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            opacity: 0.6;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Hero Section */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero {
+            background: radial-gradient(circle at center, #fff 0%, var(--soft-pink) 100%);
+        }
+
+        .pulsing-heart {
+            font-size: 8rem;
+            color: var(--accent-color);
+            animation: pulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(216, 27, 96, 0.3));
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            max-width: 600px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hero-text span {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .date-title {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Card Selection Section */
+        .selection-section {
+            background-color: var(--cream);
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            width: 300px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: var(--primary-pink);
+            box-shadow: 0 15px 45px rgba(255, 193, 204, 0.4);
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Detail View */
+        #detail-view {
+            display: none;
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: var(--shadow);
+            margin: 2rem auto;
+            position: relative;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-content {
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .detail-title {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .detail-body {
+            font-size: 1.1rem;
+            white-space: pre-line;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--soft-pink);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: var(--accent-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-pink);
+            transform: translateX(-5px);
+        }
+
+        /* Final Section */
+        .final-section {
+            margin-top: 3rem;
+            text-align: center;
+            display: none;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .cute-msg {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .date-title { font-size: 2.5rem; }
+            .pulsing-heart { font-size: 6rem; }
+            .card { width: 100%; max-width: 350px; }
+            #detail-view { padding: 2rem; }
+            .detail-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="home">
+        <div class="pulsing-heart">❤️</div>
+        <div class="hero-text">
+            <h1 class="date-title">Our first official date 💖</h1>
+            <span>You're booked for</span>
+            <strong style="font-size: 1.8rem; color: var(--accent-color);">20th March 2026</strong>
+            <span>Afternoon till 8PM 🌙</span>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('selection').scrollIntoView()">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section 2: Card Selection -->
+    <section class="selection-section" id="selection">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Pick Your Adventure</h2>
+        <p>Choose the vibe for our special day...</p>
+        
+        <div class="cards-container" id="cards-grid">
+            <div class="card" onclick="showDetails(1)">
+                <h3>🎨</h3>
+                <h2 class="romantic-font">Paint With Me</h2>
+                <p>Click to see details</p>
+            </div>
+            <div class="card" onclick="showDetails(2)">
+                <h3>🌿</h3>
+                <h2 class="romantic-font">Escape With Me</h2>
+                <p>Click to see details</p>
+            </div>
+            <div class="card" onclick="showDetails(3)">
+                <h3>🎬</h3>
+                <h2 class="romantic-font">Classic But Better</h2>
+                <p>Click to see details</p>
+            </div>
+        </div>
+
+        <!-- Detail View -->
+        <div id="detail-view">
+            <button class="back-btn" onclick="hideDetails()">← Back</button>
+            <div class="detail-content">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <div id="detail-body" class="detail-body"></div>
+            </div>
+            
+            <div class="final-section" id="final-section">
+                <p class="cute-msg">Please send your boyfriend your option hahahahaha 😌💌</p>
+                <a href="#" id="whatsapp-link" class="whatsapp-btn" target="_blank">Send My Choice 💖</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Floating Hearts Background
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Card Content Data
+        const cardData = {
+            1: {
+                title: "🎨 Paint With Me",
+                content: `We start with something a little different…
+                Painting. Not because we’re good at it, but because I want to see what you create (and probably laugh at mine).
+
+                Then we reward ourselves:
+                ☕ something good at Aud’s
+                📸 a quick photobooth at Photomansion so I can keep a piece of the day
+                🚶🏻‍♂️ a slow walk around Concubine Lane
+
+                And we end the day properly:
+                🍕 dinner at Micheangelo`
+            },
+            2: {
+                title: "🌿 Escape With Me",
+                content: `A boat ride at Tasik Cermin, surrounded by limestone cliffs and still water.
+
+                No noise, no distractions—just us existing for a bit.
+
+                After that:
+                📸 we document proof that you looked really cute that day (photobooth mandatory)
+                ☕ recharge at Aud’s
+                🚶🏻‍♀️ wander around Concubine Lane like tourists
+
+                Then…
+                🍕 dinner at Micheangelo end the night right
+
+                Think of it as a mini escape.`
+            },
+            3: {
+                title: "🎬 Classic But Better",
+                content: `Let’s keep it simple… but intentional.
+
+                🎬 A movie (so I can pretend to focus while actually noticing you)
+                ☕ cafe stop at Aud’s (your kind of food, obviously)
+                📸 photobooth because memories > everything
+                🚶🏻‍♀️ a little wandering around Concubine Lane
+
+                Then:
+                🍕 dinner at Micheangelo
+
+                Nothing too fancy.
+                Just a good day, done right.`
+            }
+        };
+
+        function showDetails(id) {
+            const data = cardData[id];
+            document.getElementById('cards-grid').style.display = 'none';
+            document.getElementById('detail-view').style.display = 'block';
+            document.getElementById('final-section').style.display = 'block';
+            
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-body').innerText = data.content;
+
+            // Update WhatsApp Link
+            const message = encodeURIComponent(`Hi boyfriend, I choose this date: ${data.title} 💕`);
+            document.getElementById('whatsapp-link').href = `https://wa.me/?text=${message}`;
+            
+            // Scroll to top of section
+            document.getElementById('selection').scrollIntoView();
+        }
+
+        function hideDetails() {
+            document.getElementById('cards-grid').style.display = 'flex';
+            document.getElementById('detail-view').style.display = 'none';
+            document.getElementById('final-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
